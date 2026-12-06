@@ -25,9 +25,12 @@ def st(k, d):
 def onFrameStart(frame):
     s = op('serial_xiao')
     lvl = 0
+    knocks = -1
     if s.numRows > 0:
         try:
-            lvl = int(s[s.numRows - 1, 0].val.split(',')[0].split(':')[1])
+            d = dict(kv.split(':') for kv in s[s.numRows - 1, 0].val.split(','))
+            lvl = int(d.get('level', 0))
+            knocks = int(d.get('knocks', -1))
         except Exception:
             lvl = 0
     cfg = op('wb_settings')
@@ -45,8 +48,17 @@ def onFrameStart(frame):
 
     m['sm'] = m['sm'] * 0.6 + lvl * 0.4
 
+    # knock twice on the mailbox -> the door and sign light up for invite_seconds
+    if knocks >= 0:
+        if m.get('knocks', -1) >= 0 and knocks > m['knocks']:
+            m['invite'] = int(cfg['invite_seconds'][0] * 60)
+        m['knocks'] = knocks
+    if m.get('invite', 0) > 0:
+        m['invite'] -= 1
+
     if m['dark'] > 0:
         m['dark'] -= 1
+        m['invite'] = 0
         tgt[:] = 0
         b *= 0.80
     elif lvl > SHOUT:
@@ -95,6 +107,10 @@ def onFrameStart(frame):
     cells[0, :, :3] = col * b[:, None]
     if m['dark'] == 0:
         cells[0, LIGHTABLE:, :3] += BASE
+    if m.get('invite', 0) > 0 and m['dark'] == 0:
+        pulse = 0.55 + 0.45 * np.sin(frame * 0.12)            # gentle breathing light
+        cells[0, 18, :3] += np.array([1.0, 0.85, 0.55]) * pulse  # DOOR
+        cells[0, 19, :3] += np.array([1.0, 0.85, 0.55]) * 0.8    # SIGN
     cells[0, :, 3] = 1
     me.store('cells', cells)
     me.store('level', lvl)

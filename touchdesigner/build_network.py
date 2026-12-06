@@ -22,7 +22,7 @@ s.par.active = True
 
 c = p.create(constantCHOP, 'wb_settings')
 for k, (name, value) in enumerate([('talk', 100), ('shout', 700), ('half_life_seconds', 60),
-                                   ('gap_seconds', 0.3), ('warm_at', 0.25), ('bright_seconds', 1.5)]):
+                                   ('gap_seconds', 0.3), ('warm_at', 0.25), ('bright_seconds', 1.5), ('invite_seconds', 20)]):
     setattr(c.par, 'name%d' % k, name)
     setattr(c.par, 'value%d' % k, value)
 

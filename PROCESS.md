@@ -32,3 +32,19 @@ Changes after testing it with my own voice:
 3. My voice drops after a loud word, so the colour fell back to blue. → The colour holds the loudest moment of the sentence.
 4. Fading: a fixed 25–60 s fade felt too final. → Brightness halves every 60 s and never quite reaches zero, like secrets sinking but not disappearing.
 5. Preview changed to match the printed facade: 16 windows, 2 shop windows, door and sign. Only the windows light up; frame, sign and roof keep a faint glow so the building's outline is visible, and go fully dark on a shout.
+
+## 2–3 December: second sensor and classroom tuning
+
+| Step | Result |
+|---|---|
+| Idea | The building had no clear start or end for a visitor. Boyd agreed to add a second sensor: two knocks on the mailbox light the door as an invitation to whisper |
+| **v5** | Reads the XIAO's built-in IMU (LSM6DS3). A knock is a sudden jump in acceleration; two taps 120–700 ms apart count as a knock. Green LED, the flag waves "come in", and `knocks:` is added to the serial line. Shout now needs 3 frames in a row |
+| TouchDesigner | New `invite_seconds` setting: after a knock the door and sign glow warm yellow for 20 s. `wb_autoport` picks the right COM port on start, because the XIAO moved from COM4 to COM6 |
+| New servo | Swapped to an SM-S2309S (white = signal, red = 5V, black = GND) |
+| **v6** | In class, noise and laughter kept raising the flag. Voice threshold raised to 160, knocks need more force (0.60 g), the flag needs 6 frames of speech, and knocks are ignored for 2 s after the servo moves because the motor shakes the box |
+
+Boyd approved the project on 3 December and advised making the basic functions reliable first.
+
+## Previous versions
+
+All earlier firmware (v1–v5) and TouchDesigner files are kept in [previous_versions/](previous_versions/), so each step above can be opened and compared.

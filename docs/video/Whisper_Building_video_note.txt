@@ -1,0 +1,3 @@
+Whisper Building
+
+Whisper Building is a small interactive installation about being heard. A 3D-printed apartment facade sits inside a dark box, with a small mailbox in front of it. Inside the mailbox, a XIAO nRF52840 Sense listens through its microphone, feels knocks through its motion sensor, and sends both to TouchDesigner over USB. TouchDesigner projection-maps light onto the facade: each spoken sentence lights one window, and its colour shifts from cool blue to warm orange as the voice gets louder. Shouting makes the whole building go dark for a moment. Knocking on the mailbox makes the door glow, inviting you in. The windows slowly fade, so the building stays lit only while people keep talking.

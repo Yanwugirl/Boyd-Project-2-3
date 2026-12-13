@@ -45,6 +45,28 @@ Changes after testing it with my own voice:
 
 Boyd approved the project on 3 December and advised making the basic functions reliable first.
 
+## 4–9 December: printing, assembly and projection mapping
+
+| Step | Result |
+|---|---|
+| **v7** | Servo safety after the servo stalled and got hot again: no servo move at power-on (so a reset loop cannot keep pushing a blocked servo), and a 15 s rest if the flag moves more than 8 times in 20 s. Lighter knock (0.35 g) and shout back down to 600 |
+| Printing and assembly | Building printed in white in two halves (too tall for the printer), mailbox plates glued, the XIAO and servo fitted inside the mailbox. A cardboard box lined with black card hides the edges of the projection |
+| First projector | The borrowed ultra-short-throw projector could not focus at such a short distance, so I swapped it for an Optoma projector |
+| Projection mapping | The drawing is sent full screen to the projector through a Window COMP (`wb_window`). Because of the seam between the two printed halves, one scale could not line up all sixteen windows, so the drawing was split into an upper and a lower half with a small gap. A keyboard calibration tool (`wb_keys`) moves and scales the whole drawing, the ground floor, and separate boxes for the frame and roof while I look at the real model |
+| Roof | The roof band is lit in a constant red. The water tank and the small cylinder could not be lit without spilling onto the back wall, so they stay plain white |
+| Debugging | Once the projection stopped reacting because the TouchDesigner timeline had been paused by accident; pressing play fixed it |
+
+## Week 12: final presentation and whispers
+
+I presented the piece live in class. I said it felt a bit boring to me; Boyd strongly disagreed and suggested that the mailbox could whisper back, so the conversation goes both ways.
+
+| Step | Result |
+|---|---|
+| First whispers | Synthetic whispers sounded fake, so I recorded eight short phrases with my own voice |
+| Processing | High-pass filter, noise reduction, normalisation and silence trimming, then raised in pitch. The first version was too high to hear as a voice, so the final set uses +3 semitones (`whisper_01–08`) and +5 semitones (`whisper_09–16`) |
+| `wb_whisper` | Counts lit windows. More lit windows start more voices, closer together (up to six), but each voice gets quieter, so the building never gets louder |
+| Still to watch | The speaker could be picked up by the XIAO's microphone; if windows light up on their own, lower the whisper volume or move the speaker inside the mailbox |
+
 ## Previous versions
 
-All earlier firmware (v1–v5) and TouchDesigner files are kept in [previous_versions/](previous_versions/), so each step above can be opened and compared.
+All earlier firmware (v1–v6) and TouchDesigner files are kept in [previous_versions/](previous_versions/), so each step above can be opened and compared.

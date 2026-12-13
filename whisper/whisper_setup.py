@@ -1,6 +1,6 @@
 # Whisper Building - adds the "many whispers" layer.
 # Run inside TouchDesigner's Textport:
-#   exec(open('D:/Users/Downloads/whisper_sounds/whisper_setup.py').read())
+#   exec(open('<repository folder>/whisper/whisper_setup.py').read())
 # It builds 6 Audio File In CHOPs (voices), mixes them, sends them to the speakers,
 # and adds an Execute DAT (wb_whisper) that starts whispers depending on how many
 # windows are lit. More lit windows = more voices at once, but each voice gets
@@ -8,7 +8,7 @@
 
 import os
 P = op('/project1')
-FOLDER = 'D:/Users/Downloads/whisper_sounds'
+FOLDER = os.path.normpath(os.path.join(project.folder, '..', 'whisper', 'sounds')).replace(os.sep, '/')
 N = 6
 
 for o in P.ops('wb_wv*') + P.ops('wb_wmix', 'wb_wout', 'wb_whisper'):
@@ -41,7 +41,7 @@ CTRL = r'''
 # wb_whisper: starts quiet whispers in the mailbox, more of them when more windows are lit.
 import random, os
 P = op('/project1')
-FOLDER = 'D:/Users/Downloads/whisper_sounds'
+FOLDER = os.path.normpath(os.path.join(project.folder, '..', 'whisper', 'sounds')).replace(os.sep, '/')
 FILES = sorted(FOLDER + '/' + f for f in os.listdir(FOLDER) if f.lower().endswith('.wav'))
 N = 6
 MASTER = 0.9        # overall whisper level (0-1). Lower it if the mic starts hearing the whispers.
